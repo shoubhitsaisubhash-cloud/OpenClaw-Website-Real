@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script src="cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script src="https://unpkg.com/@studio-freight/lenis/bundled/lenis.min.js"></script>
+
+<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background:#000;
+  color:white;
+  font-family:-apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Header */
+header {
+  position:fixed;
+  width:100%;
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  z-index:100;
+  backdrop-filter:blur(10px);
+}
+
+/* 🔥 FIXED LOGO */
+.logo {
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:-0.5px;
+}
+
+/* Hero */
+.hero {
+  height:300vh;
+}
+
+.hero-inner {
+  position:sticky;
+  top:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.title {
+  font-size:80px;
+  font-weight:700;
+}
+
+.subtitle {
+  opacity:0.6;
+  margin-top:10px;
+}
+
+/* Viewer */
+.viewer {
+  width:650px;
+  height:420px;
+  margin-top:40px;
+  position:relative;
+}
+
+iframe {
+  width:100%;
+  height:100%;
+  border:none;
+}
+
+/* Glow */
+.viewer::before {
+  content:"";
+  position:absolute;
+  width:500px;
+  height:200px;
+  background:radial-gradient(circle, rgba(255,0,0,0.8), transparent);
+  bottom:-80px;
+  left:50%;
+  transform:translateX(-50%);
+  filter:blur(100px);
+  z-index:-1;
+}
+
+/* CTA */
+.cta {
+  margin-top:40px;
+}
+
+.price { font-size:44px; }
+
+.btn {
+  margin-top:20px;
+  padding:14px 28px;
+  background:red;
+  border-radius:10px;
+  text-decoration:none;
+  color:white;
+  display:inline-block;
+  transition:0.3s;
+}
+
+.btn:hover {
+  transform:scale(1.08);
+}
+
+/* Sections */
+.section {
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:50px;
+  opacity:0.1;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <!-- ✅ FIXED NAME -->
+  <div class="logo">OpenClaw</div>
+  <div>Computer Specs Software Support</div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+
+```
+<div class="title">Computer</div>
+<div class="subtitle">AI-native. Autonomous. Powerful.</div>
+
+<div class="viewer">
+  <iframe id="api-frame"
+    src="https://sketchfab.com/models/5877fc05cfae436898e1bcaf3b302376/embed?autostart=1&transparent=1&ui_controls=0&ui_infos=0&api=1"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<div class="cta">
+  <div class="price">$1,500</div>
+
+  <!-- 🔥 STRIPE CHECKOUT BUTTON -->
+  <button class="btn" id="checkout-btn">Pre-order →</button>
+</div>
+```
+
+  </div>
+</section>
+
+<script>
+/* 🔥 STRIPE CHECKOUT REDIRECT */
+document.getElementById("checkout-btn").addEventListener("click", () => {
+  window.location.href = "https://buy.stripe.com/test_XXXXXXXXXXXX";
+});
+</script>
+
+</body>
+</html>
